@@ -55,7 +55,8 @@ origin-baseline/             distant-origin HTTP baseline (optional)
 
 - **Minimal:** any x86-64 Linux machine with at least 4 cores, 16 GB RAM and 5 GB of free disk. No special hardware is required; the experiments can run on a laptop.
   - One simulation uses less than 100 MB of RAM.
-  - The live PIR experiments run up to four OnionPIR servers at once.
+  - The live PIR experiments (Experiment 3) need **at least 8 GB of RAM available to the container or VM**. They run up to three OnionPIR servers plus the CDN tiers at once, and peak at about 4.5 GB at K=15,000.
+  - **Docker Desktop (macOS/Windows) limits containers to its VM's memory, often 2–4 GB by default.** Raise it to at least 8 GB under *Settings → Resources → Memory*. Otherwise the CDN and PIR processes are killed for lack of memory during the K=15,000 cases. The symptom is a `ValueError: subsection not found` raised from `preload_tier`.
   - More cores make the cache-behavior experiments proportionally faster, because simulations run in parallel.
 - **Hardware used for the paper:** Intel Xeon Platinum 8352Y (32 cores at 2.20 GHz), 128 GB RAM, Ubuntu 22.04.3. The client and the CDN communicated over a LAN with a 60 ms network delay.
 - **Hardware sensitivity:** the **retrieval latencies** (Tables cacheI-cost and cacheII-latency) depend on the CPU, because OnionPIR's server computation dominates them. The binaries are compiled with `-march=native`, so AVX2/AVX-512 are used when available. All other results are hardware-independent: communication sizes, hit rates and tier distributions.
@@ -109,6 +110,7 @@ git clone https://github.com/JEENB/differentially-private-CDN.git && cd differen
 docker build -t pcdn-artifact .
 docker run --rm -it --cap-add NET_ADMIN pcdn-artifact bash
 # all following commands are run inside the container, in /artifact
+free -g    # Experiment 3 needs >= 8 GB total (see Hardware Requirements)
 ```
 
 **Option B: bare metal (Ubuntu 22.04).**
