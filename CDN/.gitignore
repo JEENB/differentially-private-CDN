@@ -1,0 +1,7 @@
+# Rust build artifacts
+/target/
+**/*.rs.bk
+
+# Fresh (non-reference) experiment outputs
+/results/retrieval_tables/
+/results/runs/

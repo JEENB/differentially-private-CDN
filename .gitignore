@@ -1,0 +1,30 @@
+# Local dependency installs (SEAL, built by scripts/setup.sh)
+.deps/
+.local/
+
+# Build outputs
+target/
+build/
+CDN/.eval-build/
+CDN/.cargo_home/
+
+# Runtime / profiling artifacts
+gmon.out
+perf.data
+rawDB.bin
+*.session
+*.log
+logs/
+CDN/scripts/.pids/
+CDN/scripts/.state/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Editors / OS
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store

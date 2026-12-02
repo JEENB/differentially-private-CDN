@@ -1,0 +1,30 @@
+[package]
+name = "cdn"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "cdn_server"
+path = "src/cdn/main.rs"
+
+[[bin]]
+name = "origin_server"
+path = "src/origin/main.rs"
+
+[[bin]]
+name = "user_client"
+path = "src/user/main.rs"
+
+[dependencies]
+tokio = { version = "1.0", features = ["full"] }
+rand = "0.8"
+clap = { version = "4", features = ["derive"] }
+frequency-estimation = {path = "../frequency-estimation"}
+xxhash-rust = "0.8.15"
+chacha20poly1305 = "0.10"
+hkdf = "0.12"
+sha2 = "0.10"
+x25519-dalek = { version = "2", features = ["static_secrets"] }
+
+[dev-dependencies]
+rand = "0.8"
