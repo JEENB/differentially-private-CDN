@@ -1,0 +1,8 @@
+.git
+.deps
+.local
+**/target
+CDN/.eval-build
+CDN/results/retrieval_tables
+CDN/results/runs
+**/__pycache__

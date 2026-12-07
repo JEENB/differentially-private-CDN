@@ -1,0 +1,3 @@
+# Only needed to render the appendix figure (scripts/make_hitrate_tables.py).
+# All other Python scripts use the standard library only (Python >= 3.10).
+matplotlib==3.8.4

@@ -1,0 +1,10 @@
+[package]
+name = "frequency-estimation"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+rand = { version = "0.10", features = ["std", "alloc"] }
+rayon = "1.11.0"
+xxhash-rust = { version = "0.8.15", features = ["xxh64"] }
+
